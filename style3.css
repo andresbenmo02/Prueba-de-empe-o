@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#080808;
+color:#fff;
+overflow-x:hidden;
+}
+
+.header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:25px 10%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:100;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(10px);
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+color:#d8ff4d;
+text-decoration:none;
+text-shadow:0 0 15px #4f6013;
+}
+
+.navbar a{
+font-size:18px;
+color:white;
+text-decoration:none;
+margin-left:35px;
+transition:.4s;
+}
+
+.navbar a:hover{
+color:#98b62c;
+text-shadow:0 0 10px #dcef97;
+}
+
+.home{
+min-height:100vh;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 10%;
+gap:60px;
+}
+
+.home-content h3{
+font-size:28px;
+font-weight:400;
+animation:slideBottom 1s ease forwards;
+}
+
+.home-content h1{
+font-size:65px;
+font-weight:700;
+color:#d6f958;
+text-shadow:0 0 20px #768931;
+margin:10px 0;
+animation:slideRight 1s ease forwards;
+}
+
+.home-content p{
+font-size:18px;
+color:#ccc;
+margin:20px 0;
+max-width:500px;
+animation:slideLeft 1s ease forwards;
+}
+
+.btn{
+display:inline-block;
+padding:14px 32px;
+background:#000000;
+color:rgb(255, 255, 255);
+border-radius:40px;
+text-decoration:none;
+font-weight:600;
+box-shadow:0 0 20px #bade36;
+transition:.4s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 35px #7c9912;
+}
+
+.home-img img{
+width:420px;
+border-radius:30px;
+box-shadow:0 0 40px #96b625;
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+}
+
+@keyframes slideRight{
+0%{transform:translateX(-100px);opacity:0;}
+100%{transform:translateX(0);opacity:1;}
+}
+
+@keyframes slideLeft{
+0%{transform:translateX(100px);opacity:0;}
+100%{transform:translateX(0);opacity:1;}
+}
+
+@keyframes slideBottom{
+0%{transform:translateY(-100px);opacity:0;}
+100%{transform:translateY(0);opacity:1;}
+}
+
+@media(max-width:900px){
+
+.home{
+flex-direction:column;
+padding-top:130px;
+text-align:center;
+}
+
+.home-content h1{
+font-size:45px;
+}
+
+.home-img img{
+width:300px;
+}
+
+.navbar{
+display:none;
+}
+
+}
