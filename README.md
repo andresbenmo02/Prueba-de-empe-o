@@ -1,106 +1,109 @@
 Landing Page – Rock Band (HTML & CSS Assessment)
 
----ATENCION---
+---ATTENTION---
 
-La idea era esta Estructura del proyecto
+The idea was this Project Structure
 
 ├── assets
-│   ├── css
-│   │   └── style.css
-│   ├── icons
-│   │   └── logo.ico
-│   ├── img
-│   │   ├── img-1.jpg ... img-10.jpg
-│   │   └── guide.png
-│   └── js
-│       └── main.js
+│ ├── css
+│ │ └── style.css
+│ ├── icons
+│ │ └── logo.ico
+│ ├── img
+│ │ ├── img-1.jpg ... img-10.jpg
+│ │ └── guide.png
+│ └── js
+│ └── main.js
 ├── index.html
 └── README.md
 
-Pero al momento de organizar las carpetas y demas no aparecia la pagina como tal...
+But when organizing the folders and such, the page didn't appear as such...
 
-Este proyecto esta dividido por 4 paginas la idea fue que fuera una pagina multiventana profesional.
+This project is divided into 4 pages; the idea was for it to be a professional multi-window page.
 
-Conformado por: 
+Composed of:
 
-HTML5, CSS3 y JS
+HTML5, CSS3, and JS
 
-El objetivo es transformar esta base en un sitio web visualmente atractivo, adaptable y bien estructurado que promocione a la banda, su identidad y sus próximos eventos.
+The goal is to transform this base into a visually appealing, responsive, and well-structured website that promotes the band, its identity, and its upcoming events.
 
-El index esta diseñado como Pagina principal de una empresa llamada onix que se encarga apoyar a artistas locales y artistas mundiales.
-Index esta conformado por los siguientes lenguajes CSS3 y JS, que sus apodos son styles.css y script.js .
-Utilize varias ayudas como lo que es google fonts que me ayudo a ponerle un mejor texto a la pagina y entre otras mas.
-A lo largo de estos codigos se encuentran los comentarios que nos permite observar y analizar cada parte del codigo.
+The index is designed as the homepage of a company called Onix, which supports local and international artists.
+The index is made up of the following languages: CSS3 and JS, whose names are styles.css and script.js.
 
-En la parte del index al presionar Get started nos lleva a la pagina de rock que lleva como apodo rock.html conformado por el styles2.css y script2.js .
-Todos los botones y tectos nos lleva a apartados sobre la informacion proporcionada esta diseñada a indicar de que se trata el rock, que es la banda y etc..
+I used various tools, such as Google Fonts, which helped me improve the text on the page, among others.
+Throughout these code snippets, you'll find comments that allow you to observe and analyze each part of the code.
 
-La banda lleva como nombre Venom, esta Conformada por contenido y cards con el consentimiento de hacer una pagina web mas estetica.
-Si presionamos el apartado de Album en la parte superior nos llevara a la pagina principal como tal de la banda, lleva como apodo venom.html confomado por style3.css y script3.js .
+On the index page, clicking "Get started" takes you to the rock page, nicknamed rock.html, created using styles2.css and script2.js. All the buttons and text links lead to sections with provided information, designed to explain what rock music is, who the band is, and so on.
 
-venom.html esta dedicada para ser una pagina como si fuera un album que cuenta con un carrusel de multimedia, con cartas y botones interactivos.
-Que si le damos en el apartado de About nos llevara a otra pagina que hablara sobre la banda venom que habra distinta tipografia y mucha observacion con el codigo.
+The band's name is Venom. This page consists of content and cards, aiming to create a more aesthetically pleasing website. Clicking the "Album" section at the top takes you to the band's main page, nicknamed venom.html, created using style3.css and script3.js.
+
+venom.html is designed to resemble an album, featuring a multimedia carousel, cards, and interactive buttons. Clicking the "About" section takes you to another page about the band Venom, which uses different typography and features detailed code.
 
 ---ANIMATION---
 
-Las paginas cuentan con animacion de texto, botones y entradas a las siguientes paginas web.
-Para la animacion de algunas de esta se utilizo js y tanto css. 
-Que para las imagenes que flotaran se le dio tambien una clase que permitira que la imagen tenga un fondo neon en la parte de la pagina de about.html .
+The pages feature animated text, buttons, and links to subsequent web pages. JavaScript and CSS were used for some of these animations.
 
----PARALLAX--- 
+For the floating images, a class was also given to allow the image to have a neon background in the about.html section of the page.
+
+---PARALLAX---
 
 window.addEventListener("scroll", function(){
 
-    const scrolled = window.scrollY;
-    const heroImg = document.querySelector(".hero-image img");
-    const heroText = document.querySelector(".hero-text");
+const scrolled = window.scrollY;
 
-    heroImg.style.transform = `translateY(${scrolled * 0.2}px)`;
-    heroText.style.transform = `translateY(${scrolled * 0.08}px)`;
+const heroImg = document.querySelector(".hero-image img");
+
+const heroText = document.querySelector(".hero-text");
+
+heroImg.style.transform = `translateY(${scrolled * 0.2}px)`;
+
+heroText.style.transform = `translateY(${scrolled * 0.08}px)`;
 
 });
 
-Este codigo se encuentra en script2.js que hace parte de la pagina venom.html hice un pequeño efecto de parrallax, que al momento de bajar con el scroll se quede perfeto en el nav bar..
+This code is located in script2.js, which is part of the venom.html page. I created a small parallax effect so that it stays perfectly in the nav bar when scrolling down.
 
----ANIMATION LIGTH GREEN---
+---ANIMATION LIGHT GREEN---
 
-Esta animacion me permite hacer scroll, la luz verde me siga y no se quede estatica en la pagina misma esta se encuentra en index.html y rock.html que contiene el mismo diseño en estilos que es styles.css
+This animation allows the green light to follow the scrolling and not remain static on the page. It's located in index.html and rock.html, which contain the same design in styles.css.
 
 ---ANIMATION PAGE TRANSITION---
 
 document.querySelectorAll("a").forEach(link => {
 
-    link.addEventListener("click", function(e){
+link.addEventListener("click", function(e){
 
-        const href = this.getAttribute("href");
+const href = this.getAttribute("href");
 
-        if(
-            href &&
-            href.includes(".html")
-        ){
+if(
+href &&
+href.includes(".html")
 
-            e.preventDefault();
+){
 
-            document.body.classList.add("fade-out");
+e.preventDefault();
 
-            setTimeout(() => {
-                window.location.href = href;
-            }, 600);
+document.body.classList.add("fade-out");
 
-        }
+setTimeout(() => {
+window.location.href = href;
 
-    });
+}, 600);
+
+}
 
 });
 
-(script.js) Esta animacion va con la pagina style.css, index.html y rock.html .
+});
 
-Bueno la verdad es que quise hacer la pagina a base de mi imaginacion y queria que fuera estectica por eso no introduci una base que contenga columnas y filas, los remplace por card mas estetico con efecto que al momento pasar el cursor se note mas.
+(script.js) This animation goes with the style.css, index.html, and rock.html pages.
 
-El proyecto esta listo para subirse como uno real y funcional con algunas modificaciones mas. 
+Well, the truth is that I wanted to create the page based on my imagination and I wanted it to be aesthetically pleasing, so I didn't include a grid with columns and rows. I replaced them with a more aesthetically pleasing card with an effect that is more noticeable when the cursor hovers over it.
+
+The project is ready to be uploaded as a real and functional one with a few more modifications.
 
 ---IMAGES---
 
-Utilice todo tipo de imagenes no utilice iconos, la mayoria esta compuesta por el formato .jpg hagarre las del recurso en github y algunas de google para que fuera mas estetico de lo que se espera.
+I used all kinds of images; I didn't use icons. Most of them are in .jpg format. I took the ones from the GitHub resource and some from Google to make it more aesthetically pleasing than expected.
 
 
